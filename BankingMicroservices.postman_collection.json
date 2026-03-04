@@ -1,0 +1,338 @@
+{
+  "info": {
+    "_postman_id": "banking-microservices-collection",
+    "name": "Banking Microservices API",
+    "description": "Postman collection for Banking Microservices - Client Service (port 8081) and Account Service (port 8082)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "client_url", "value": "http://localhost:8081/api"},
+    {"key": "account_url", "value": "http://localhost:8082/api"}
+  ],
+  "item": [
+    {
+      "name": "Clients (F1 - CRUD)",
+      "item": [
+        {
+          "name": "Create Client - Jose Lema",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{client_url}}/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jose Lema\",\n  \"gender\": \"Male\",\n  \"age\": 35,\n  \"identification\": \"ID001\",\n  \"address\": \"Otavalo sn y principal\",\n  \"phone\": \"098254785\",\n  \"clientId\": \"JL001\",\n  \"password\": \"1234\",\n  \"status\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Client - Marianela Montalvo",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{client_url}}/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Marianela Montalvo\",\n  \"gender\": \"Female\",\n  \"age\": 28,\n  \"identification\": \"ID002\",\n  \"address\": \"Amazonas y NNUU\",\n  \"phone\": \"097548965\",\n  \"clientId\": \"MM001\",\n  \"password\": \"5678\",\n  \"status\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Client - Juan Osorio",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{client_url}}/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Juan Osorio\",\n  \"gender\": \"Male\",\n  \"age\": 40,\n  \"identification\": \"ID003\",\n  \"address\": \"13 junio y Equinoccial\",\n  \"phone\": \"098874587\",\n  \"clientId\": \"JO001\",\n  \"password\": \"1245\",\n  \"status\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Clients",
+          "request": {
+            "method": "GET",
+            "url": "{{client_url}}/clientes"
+          }
+        },
+        {
+          "name": "Get Client By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{client_url}}/clientes/1"
+          }
+        },
+        {
+          "name": "Get Client By ClientId",
+          "request": {
+            "method": "GET",
+            "url": "{{client_url}}/clientes/clientId/JL001"
+          }
+        },
+        {
+          "name": "Update Client (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{client_url}}/clientes/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jose Lema Updated\",\n  \"gender\": \"Male\",\n  \"age\": 36,\n  \"identification\": \"ID001\",\n  \"address\": \"Nueva Direccion\",\n  \"phone\": \"098254785\",\n  \"clientId\": \"JL001\",\n  \"password\": \"1234\",\n  \"status\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Partial Update Client (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{client_url}}/clientes/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"099999999\",\n  \"address\": \"New address only\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Client",
+          "request": {
+            "method": "DELETE",
+            "url": "{{client_url}}/clientes/3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accounts (F1 - CRU)",
+      "item": [
+        {
+          "name": "Create Account - Jose Lema Savings",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/cuentas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"478758\",\n  \"accountType\": \"Savings\",\n  \"initialBalance\": 2000.00,\n  \"status\": true,\n  \"clientId\": \"JL001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Account - Marianela Checking",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/cuentas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"225487\",\n  \"accountType\": \"Checking\",\n  \"initialBalance\": 100.00,\n  \"status\": true,\n  \"clientId\": \"MM001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Account - Juan Savings",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/cuentas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"495878\",\n  \"accountType\": \"Savings\",\n  \"initialBalance\": 0.00,\n  \"status\": true,\n  \"clientId\": \"JO001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Account - Marianela Savings 2",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/cuentas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"496825\",\n  \"accountType\": \"Savings\",\n  \"initialBalance\": 540.00,\n  \"status\": true,\n  \"clientId\": \"MM001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Account - Jose Lema Checking",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/cuentas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"585545\",\n  \"accountType\": \"Checking\",\n  \"initialBalance\": 1000.00,\n  \"status\": true,\n  \"clientId\": \"JL001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Accounts",
+          "request": {
+            "method": "GET",
+            "url": "{{account_url}}/cuentas"
+          }
+        },
+        {
+          "name": "Get Account By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{account_url}}/cuentas/1"
+          }
+        },
+        {
+          "name": "Get Account By Number",
+          "request": {
+            "method": "GET",
+            "url": "{{account_url}}/cuentas/number/478758"
+          }
+        },
+        {
+          "name": "Update Account (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/cuentas/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"478758\",\n  \"accountType\": \"Savings\",\n  \"initialBalance\": 2000.00,\n  \"status\": true,\n  \"clientId\": \"JL001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Partial Update Account (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/cuentas/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": false\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Movements (F1 - CRU + F2 + F3)",
+      "item": [
+        {
+          "name": "F2 - Withdrawal 575 from 478758 (Jose Lema)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/movimientos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"478758\",\n  \"movementType\": \"WITHDRAWAL\",\n  \"value\": -575.00,\n  \"date\": \"2022-02-08\"\n}"
+            }
+          }
+        },
+        {
+          "name": "F2 - Deposit 600 into 225487 (Marianela)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/movimientos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"225487\",\n  \"movementType\": \"DEPOSIT\",\n  \"value\": 600.00,\n  \"date\": \"2022-02-10\"\n}"
+            }
+          }
+        },
+        {
+          "name": "F2 - Deposit 150 into 495878 (Juan)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/movimientos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"495878\",\n  \"movementType\": \"DEPOSIT\",\n  \"value\": 150.00,\n  \"date\": \"2022-02-09\"\n}"
+            }
+          }
+        },
+        {
+          "name": "F2 - Withdrawal 540 from 496825 (Marianela)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/movimientos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"496825\",\n  \"movementType\": \"WITHDRAWAL\",\n  \"value\": -540.00,\n  \"date\": \"2022-02-08\"\n}"
+            }
+          }
+        },
+        {
+          "name": "F3 - Insufficient Balance (should fail)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{account_url}}/movimientos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"495878\",\n  \"movementType\": \"WITHDRAWAL\",\n  \"value\": -9999.00,\n  \"date\": \"2022-02-10\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Movements",
+          "request": {
+            "method": "GET",
+            "url": "{{account_url}}/movimientos"
+          }
+        },
+        {
+          "name": "Get Movement By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{account_url}}/movimientos/1"
+          }
+        },
+        {
+          "name": "Get Movements By Account",
+          "request": {
+            "method": "GET",
+            "url": "{{account_url}}/movimientos/cuenta/478758"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports (F4)",
+      "item": [
+        {
+          "name": "F4 - Account Statement - Marianela Feb 2022",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{account_url}}/reportes?fecha=2022-02-01,2022-02-28&cliente=MM001",
+              "host": ["{{account_url}}"],
+              "path": ["reportes"],
+              "query": [
+                {"key": "fecha", "value": "2022-02-01,2022-02-28"},
+                {"key": "cliente", "value": "MM001"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "F4 - Account Statement - Jose Lema Feb 2022",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{account_url}}/reportes?fecha=2022-02-01,2022-02-28&cliente=JL001",
+              "host": ["{{account_url}}"],
+              "path": ["reportes"],
+              "query": [
+                {"key": "fecha", "value": "2022-02-01,2022-02-28"},
+                {"key": "cliente", "value": "JL001"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
